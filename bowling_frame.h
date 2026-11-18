@@ -7,10 +7,16 @@ class Bowling_Frame
 	private:
 		int score1_;
 		int score2_;
+
+		// Had to add score3_ for the case of the potential third roll in frame 10.
+		int score3_;
 		bool strike_;
 		bool spare_;
 		bool roll_one_;
 		bool roll_two_;
+
+		// Had to add roll_three_ for the case of the potential third roll in frame 10.
+		bool roll_three_;
 
 		int total_score_;
 		int frame_num_;
@@ -41,6 +47,9 @@ class Bowling_Frame
 		int frame_num();
 		int frame_score();
 		void update_scores();
+
+		// needed to declare score 3 in public section so main can print the third roll
+		int score3();
 };
 
 #endif

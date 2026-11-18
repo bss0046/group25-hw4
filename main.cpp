@@ -2,6 +2,12 @@
 #include "bowling_frame.h"
 #include <random>
 
+// notes for partner; feel free to delete these when done:
+// the big steps for you are to link all ten frames for each player and number them 1 through 10. The fill-roll logic checks frame_num_ == 10
+// call update_scores() on that player’s first frame 21 times. Each call advances one actual roll and updates earlier frames as the call returns. Calls after the game finishes leave the scores unchanged. Starting each call at the head ensures earlier strike and spare bonuses get updated.
+// sum frame_score() across all ten frames for the game total. Each frame score already includes its bonuses. If printing individual rolls, a tenth-frame score3() of 0 can mean either a gutter ball or an unearned third roll. Use strike() || spare() to decide whether to print it after the game is complete.
+// save the next pointer before deleting each frame. The default destructor lets main.cpp delete the frames individually.
+
 using namespace std;
 
 std::random_device dev_main;
