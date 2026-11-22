@@ -50,6 +50,9 @@ class Bowling_Frame
 
 		// needed to declare score 3 in public section so main can print the third roll
 		int score3();
+
+		// declare roll3 here so main can read whether or not a third roll happened
+		bool roll3();
 };
 
 #endif

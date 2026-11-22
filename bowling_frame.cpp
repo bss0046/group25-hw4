@@ -1,6 +1,12 @@
 #include "bowling_frame.h"
 #include <random>
 
+// include iostream so I can send test messages to make sure that the
+// destructor is actually doing stuff automatically like I think it is,
+// Otherwise all the test runs I've been doing have been building up towards
+// memory leak problems.
+//#include <iostream>
+
 std::random_device dev;
 std::mt19937 rng(dev());
 
@@ -28,6 +34,17 @@ Bowling_Frame::Bowling_Frame(int fnum)
 // dont forget to save next pointer before deleting current frame
 Bowling_Frame::~Bowling_Frame() = default; 
 
+/*
+// alternate destructor for testing purposes (unfinished);
+//	do not include this in the final version
+Bowling_Frame::~Bowling_Frame() 
+{ 
+	delete 
+	std::cout << "Destructor called" << std::endl; 
+}
+*/
+
+
 Bowling_Frame* Bowling_Frame::next_frame() { return next_frame_; }
 void Bowling_Frame::next_frame( Bowling_Frame * new_frame ) { next_frame_ = new_frame; }
 
@@ -41,6 +58,7 @@ int Bowling_Frame::score2()				{ return score2_; }
 void Bowling_Frame::score2( int score )	{ score2_ = score; }
 
 int Bowling_Frame::score3()             { return score3_; }       // added score3() getter so you can read the third roll from main.cpp when printing frame 10
+bool Bowling_Frame::roll3()				{ return roll_three_; }   // added roll3() getter so you can read whether or not roll 3 actually happened from main.cpp when printing frame 10
 
 bool Bowling_Frame::strike() 			{ return strike_; }
 void Bowling_Frame::strike(bool value )	{ strike_ = value; }
