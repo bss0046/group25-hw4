@@ -58,6 +58,10 @@ int Bowling_Frame::frame_score()
 	return frame_score_; 
 }
 
+/* IMPORTANT - Calling update_scores on the first frame object in a linked list
+				of frames will cause the score of the last frame object in the 
+				linked list to be updated if updating it is possible.			*/
+
 void Bowling_Frame::update_scores()
 {
 	std::uniform_int_distribution<std::mt19937::result_type> dist10(0, 10);
@@ -115,7 +119,7 @@ void Bowling_Frame::update_scores()
 
 	// this point in the method is only reachable if all rolls in the frame have happened already
 
-	// if the next frame exists, then 
+	// if the next frame exists, then update the scores for the next frame
 	else if (next_frame_) 	next_frame_->update_scores(); // this was here by default
 
 	// set the total score for this frame equal to the scores of all the individual rolls

@@ -50,6 +50,33 @@ int current_game_total(Bowling_Frame * first_frame)
 	return game_total;	// return this player's total score from this game.
 }
 
+
+// (this function was not here by default)
+// 	function that, given the first frame of a player's frame linked list,
+//	iterates through the player's linked list and outputs the score values
+// 
+// code for this method almost entirely copied from starter code further down
+void output_frame_scores(Bowling_Frame * first_frame) 
+{
+	Bowling_Frame * traverse = first_frame;
+	
+	while(traverse) 	// while the current frame is not null, print data from it and then move to the next frame
+	{
+		cout << "Frame " << traverse->frame_num() << ": " << endl
+		 	 << " Score 1: " << traverse->score1() << endl
+		 	 << " Score 2: " << traverse->score2() << endl;
+
+		// if score 3 exists, print the value for score 3 (I added this part)
+		if (traverse->roll_three_() == true)
+		{	
+			cout << " Score 3: " << traverse->score3() << endl;
+		}
+
+		traverse = traverse->next_frame(); // move to the next frame, even if the next frame is null
+	}
+}
+
+// main method
 int main(int argc, char *argv[])
 {
 
@@ -60,9 +87,25 @@ int main(int argc, char *argv[])
 		command line arguments are given.					*/
 
 	// Check that the right number of arguments was given.
+	if (argc != 2) 
+	{
+		cout << "Usage: ./a.out <num_players>" << endl;
+		return 0;
+	}
 
-	// Check that the command line argument given is of the right type (that is, int)
+	// convert the command line argument to an int
+	int num_players = *argv[1] - '0';
 
+	// Check that the command line argument given is within the correct range
+	if ((num_players < 0) || (num_players > 9))
+	{
+		cout << "Usage: ./a.out <num_players>" << endl
+			 << "<num_players> must be an int between 0 and 9" << endl;
+		return 0;
+	}
+
+	//TESTING
+	//cout << num_players << endl;
 
 	
 	/* CREATE THE PLAYER ARRAY */
@@ -72,9 +115,9 @@ int main(int argc, char *argv[])
 		linked list of frames. 														*/
 
 	// create an array of Bowling_Frame pointers of the appropriate length
-
-
+	Bowling_Frame *player_frames[num_players];
 	
+
 
 	// presumably, that which was here by default, which is below,
 	// is only test code.
@@ -137,6 +180,7 @@ int main(int argc, char *argv[])
 	
 	// 	I assume that this is test code and should be commented out in the final version,
 	//	but the structure of this code should be present elsewhere in the final version.
+	//		USE THIS CODE INSIDE OF A LOOP FURTHER DOWN.
 	//iterate through linked list and print values
 	Bowling_Frame * traverse = f1;
 	
@@ -146,13 +190,88 @@ int main(int argc, char *argv[])
 		 	 << " Score 1: " << traverse->score1() << endl
 		 	 << " Score 2: " << traverse->score2() << endl;
 
-		// if score 3 exists, print the value for score 3
-		if (traverse->score3() != 0)
+		// if score 3 exists, print the value for score 3 (I added this part)
+		if (traverse->roll_three_() == true)
 		{	
 			cout << " Score 3: " << traverse->score3() << endl;
 		}
 
 		traverse = traverse->next_frame(); // move to the next frame, even if the next frame is null
 	}
+
+
+	
+	
+	
+	/* Loop through the array,
+		do the following for each positon (each player)*/
+
+	/* For each position in the array of players,
+		create a new Bowling_Frame object			*/
+	for (int i = 0; i < size(player_frames); i++))
+	{
+		player_frames[i] = new Bowling_Frame(1);
+	}
+	
+	
+	/* For each Bowling_Frame object in the array of players,
+		repeatedly update the score and create the next frame until
+		there are 10 total fully updated frames in that linked list.	*/
+	
+		/*
+		To update each frame except the last, call update_scores() 
+		on the root node twice.
+		For the last frame, call update_scores() on the root node three times.
+		*/
+
+	// create a temporary pointer that points to the last
+	//	frame in the linked list.
+	//		Initially points to the first frame
+	Bowling_Frame * last_frame = player_frames[i];
+
+	// using a for loop that iterates 9 times,
+	//	repeatedly call update_scores() on the first frame twice,
+	// 	then add a new frame to the end of the linked list
+	// 	and move the last_frame pointer forward to that new frame.
+	for (int j = 1; j < 10; j++)
+	{
+		// call update_scores() twice for the current frame
+		player_frames[i]->update_scores();
+		player_frames[i]->update_scores();
+
+		// create a new object to represent the next frame, held in a
+		// temporary pointer
+		Bowling_Frame * temp_frame = new Bowling_Frame(j + 1);
+
+		// add the next frame to the end of the list,
+		// properly linked to the rest of the list
+		last_frame->next_frame(temp_frame);
+		temp_frame->prev_frame(last_frame);
+
+		// move the last_frame pointer forward
+		last_frame = temp_frame;
+	}
+
+	// the for loop above should end with the 10th frame object
+	// already created in the linked list, but not yet updated.
+
+	// call update_score three times to update the score for the final frame
+	player_frames[i]->update_scores();
+	player_frames[i]->update_scores();
+	player_frames[i]->update_scores();
+	
+	
+	/* For each Bowling_Frame object in the array of players,
+		traverse through the linked list that starts at a given position
+		in the array and print the score values from each frame.		*/
+		
+		// After the "traverse" code block for each player, use the
+		// current_game_total method.
+	
+
+	
+	/* If the code reaches this point, presumably the program executed successfully.
+		Return a 1.																	*/
+	return 1;
 
 }
