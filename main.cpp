@@ -90,7 +90,7 @@ int main(int argc, char *argv[])
 	if (argc != 2) 
 	{
 		cout << "Usage: ./a.out <num_players>" << endl;
-		return 1;
+		return 0;
 	}
 
 	// convert the command line argument to an int
@@ -101,7 +101,7 @@ int main(int argc, char *argv[])
 	{
 		cout << "Usage: ./a.out <num_players>" << endl
 			 << "<num_players> must be an int between 0 and 9" << endl;
-		return 1;
+		return 0;
 	}
 
 	//TESTING
