@@ -90,7 +90,7 @@ int main(int argc, char *argv[])
 	if (argc != 2) 
 	{
 		cout << "Usage: ./a.out <num_players>" << endl;
-		return 0;
+		return 1;
 	}
 
 	// convert the command line argument to an int
@@ -101,7 +101,7 @@ int main(int argc, char *argv[])
 	{
 		cout << "Usage: ./a.out <num_players>" << endl
 			 << "<num_players> must be an int between 0 and 9" << endl;
-		return 0;
+		return 1;
 	}
 
 	//TESTING
@@ -306,6 +306,14 @@ int main(int argc, char *argv[])
 		// TESTING
 		//cout << "Deleted the last frame for player " << (i + 1) << endl;
 	}
+
+	// deallocate heap memory associated with the array itself
+	//	Not sure if this is necessary, but even if it isn't, doing this anyway
+	//	shouldn't make things worse.
+	//delete[] player_frames;
+	//		Okay, nevermind, adding this did make things worse.
+	//		Got an error that I think says I can't delete a pointer to an unallocated object,
+	//		Which I think means that everything else was deallocated as it should have been?
 	
 	/*
 	// TESTING - make sure that all of the objects in the list are null
@@ -323,6 +331,6 @@ int main(int argc, char *argv[])
 	
 	/* If the code reaches this point, presumably the program executed successfully.
 		Return a 1.																	*/
-	return 1;
+	return 0;
 
 }
